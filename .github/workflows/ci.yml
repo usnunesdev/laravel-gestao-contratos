@@ -38,6 +38,10 @@ jobs:
           node-version: '24'
           cache: npm
       - run: composer install --no-interaction --prefer-dist
+      - name: Prepare Laravel test environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate --force
       - run: npm ci
       - run: composer validate --strict
       - run: vendor/bin/pint --test
