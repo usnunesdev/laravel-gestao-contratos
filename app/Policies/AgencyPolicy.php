@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Policies;
+
+use App\Models\Agency;
+use App\Models\User;
+
+class AgencyPolicy
+{
+    public function viewAny(User $user): bool
+    {
+        return $user->hasRole('administrator');
+    }
+
+    public function view(User $user, Agency $agency): bool
+    {
+        return $user->hasRole('administrator');
+    }
+
+    public function create(User $user): bool
+    {
+        return $user->hasRole('administrator');
+    }
+
+    public function update(User $user, Agency $agency): bool
+    {
+        return $user->hasRole('administrator');
+    }
+
+    public function delete(User $user, Agency $agency): bool
+    {
+        return $user->hasRole('administrator') && ! $agency->users()->exists() && ! $agency->contracts()->exists() && ! $agency->auditEvents()->exists();
+    }
+}
